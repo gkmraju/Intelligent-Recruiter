@@ -21,6 +21,12 @@ MODEL_DIR = Path(__file__).resolve().parents[3] / "models" / "all-MiniLM-L6-v2"
 MAX_CHARS = 2000  # roughly 512 tokens; summary + recent roles carry the signal
 LSA_DIM = 256
 _MINILM_MODEL: Any | None = None
+WEIGHT_PATTERNS = (
+    "model.safetensors",
+    "pytorch_model.bin",
+    "tf_model.h5",
+    "flax_model.msgpack",
+)
 
 
 def minilm_available() -> bool:
@@ -28,7 +34,7 @@ def minilm_available() -> bool:
         import sentence_transformers  # noqa: F401
     except ImportError:
         return False
-    return MODEL_DIR.exists()
+    return MODEL_DIR.exists() and any((MODEL_DIR / name).exists() for name in WEIGHT_PATTERNS)
 
 
 def _get_minilm_model() -> Any:
@@ -37,7 +43,7 @@ def _get_minilm_model() -> Any:
     if _MINILM_MODEL is None:
         from sentence_transformers import SentenceTransformer
 
-        _MINILM_MODEL = SentenceTransformer(str(MODEL_DIR), device="cpu")
+        _MINILM_MODEL = SentenceTransformer(str(MODEL_DIR), device="cpu", local_files_only=True)
     return _MINILM_MODEL
 
 
@@ -68,8 +74,12 @@ class LightweightEmbedder:
         texts: list[str],
         query: str,
     ) -> tuple[np.ndarray, np.ndarray]:
-        if self._model is None:
-            self._model = _get_minilm_model()
+        try:
+            if self._model is None:
+                self._model = _get_minilm_model()
+        except OSError:
+            self.backend = "lsa"
+            return self._encode_lsa(texts, query)
         docs = [t[:MAX_CHARS] for t in texts]
         doc_vecs = self._model.encode(
             docs,

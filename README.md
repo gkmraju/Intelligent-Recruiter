@@ -239,6 +239,16 @@ python validate_submission.py ./submission/team_2892.csv
 
 The test suite covers strong-candidate scoring, keyword-stuffer penalties, plausibility filtering, behavioral downweighting, consulting-only penalties, reasoning specificity, embedding fallback behavior, LSA reuse, and FAISS search correctness.
 
+## AI Usage Tools
+
+AI tools were used as development assistance, not as part of the ranking runtime.
+
+| Tool | Usage |
+|---|---|
+| ChatGPT / Codex | Code review, implementation support, README editing, git hygiene, and debugging assistance |
+
+No hosted LLM API calls are made during candidate ranking. The optional MiniLM backend loads only from local files after `scripts/download_model.py` has populated the ignored `models/` directory. If local model weights are absent, the system falls back to the LSA lexical-semantic backend.
+
 ## Release Checklist
 
 - `requirements.txt` installs cleanly in a fresh virtual environment
