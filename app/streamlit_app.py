@@ -269,10 +269,10 @@ def render_ranked_shortlist_table(df: pd.DataFrame, columns: list[str]) -> None:
 def build_download_payload(df: pd.DataFrame, output_choice: str) -> tuple[str, str, str]:
     if output_choice == "Detailed CSV":
         out_df = df.copy()
-        return out_df.to_csv(index=False), "ranked_shortlist_detailed.csv", "text/csv"
+        return out_df.to_csv(index=False), "team_2892_detailed.csv", "text/csv"
 
     out_df = df[["candidate_id", "rank", "score", "reasoning"]]
-    return out_df.to_csv(index=False), "ranked_shortlist.csv", "text/csv"
+    return out_df.to_csv(index=False), "team_2892.csv", "text/csv"
 
 
 def _coerce_candidate_payload(payload: Any) -> list[dict[str, Any]]:
