@@ -1,0 +1,5 @@
+-r requirements.txt
+
+# Optional dense embedding layer (pulls Torch). The default LSA fallback does
+# not need this dependency.
+sentence-transformers>=3.0

@@ -145,9 +145,12 @@ The shortlist is re-ranked using:
 - **LSA fallback** when MiniLM is absent
 - **FAISS** for exact inner-product search, with a NumPy fallback if FAISS is unavailable
 
-The dense layer is optional. To enable the local MiniLM backend once:
+The dense layer is optional. The default `requirements.txt` keeps installation
+lightweight and uses the offline LSA fallback. To opt into local MiniLM, install
+the ML extras and download the model once:
 
 ```bash
+pip install -r requirements-ml.txt
 python scripts/download_model.py
 ```
 
@@ -237,7 +240,11 @@ python rank.py --candidates ./data/sample/ranking_sample_candidates.json --out .
 python validate_submission.py ./submission/team_2892.csv
 ```
 
-The test suite covers strong-candidate scoring, keyword-stuffer penalties, plausibility filtering, behavioral downweighting, consulting-only penalties, reasoning specificity, embedding fallback behavior, LSA reuse, and FAISS search correctness.
+The test suite covers strong-candidate scoring, keyword-stuffer penalties,
+plausibility filtering, behavioral downweighting, consulting-only penalties,
+reasoning specificity, embedding fallback behavior, LSA reuse, and FAISS search
+correctness. Pull requests run these checks, the bundled submission validator,
+and bytecode compilation in GitHub Actions without downloading MiniLM.
 
 ## AI Usage Tools
 
