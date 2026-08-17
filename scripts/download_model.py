@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """One-time precompute step: download the local embedding model.
 
-Run this ONCE with internet access, before ranking:
+Install the optional ML dependencies, then run this ONCE with internet access:
 
+    pip install -r requirements-ml.txt
     python scripts/download_model.py
 
 It saves sentence-transformers/all-MiniLM-L6-v2 (~80 MB) to ./models/.
